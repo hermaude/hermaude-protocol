@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermaude.xyz/schema/receipt.schema.json",
+  "title": "HERMAUDE Receipt",
+  "description": "Canonical schema for a HERMAUDE receipt. The 'hash' field is the SHA-256 hex digest of the receipt's canonical JSON (with 'hash' field excluded during hashing).",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "createdAt",
+    "prompt",
+    "promptHash",
+    "witnesses",
+    "consensus",
+    "hash"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Human-readable receipt ID. Format: HMAUDE-YYYY-MMDDHHMMSS or HMAUDE-YYYY-XXXXXXXXXX",
+      "pattern": "^HMAUDE-[0-9]{4}-[0-9A-Z]+$",
+      "examples": ["HMAUDE-2026-051324CC8C"]
+    },
+    "version": {
+      "type": "string",
+      "description": "Receipt schema version. Current: 1.0",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "examples": ["1.0"]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of receipt creation."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "The verbatim prompt submitted to both witnesses.",
+      "minLength": 1,
+      "maxLength": 50000
+    },
+    "promptHash": {
+      "type": "string",
+      "description": "SHA-256 hex digest of the prompt (UTF-8 encoded).",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "systemPrompt": {
+      "type": ["string", "null"],
+      "description": "Optional system prompt applied to both witnesses.",
+      "maxLength": 2000
+    },
+    "witnesses": {
+      "type": "object",
+      "description": "The two independent AI witnesses and their outputs.",
+      "required": ["a", "b"],
+      "properties": {
+        "a": { "$ref": "#/$defs/witness" },
+        "b": { "$ref": "#/$defs/witness" }
+      }
+    },
+    "consensus": {
+      "type": "object",
+      "description": "Consensus computation between the two witnesses.",
+      "required": ["score", "verdict", "breakdown"],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "description": "Consensus score 0-100.",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Categorical verdict.",
+          "enum": ["verified", "partial", "disputed"]
+        },
+        "breakdown": {
+          "type": "object",
+          "description": "Per-signal scores (each 0.0 to 1.0).",
+          "required": ["jaccard", "cosine", "lengthRatio", "structural"],
+          "properties": {
+            "jaccard": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Vocabulary overlap (Jaccard index)."
+            },
+            "cosine": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "TF-IDF cosine similarity."
+            },
+            "lengthRatio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Length similarity (min(a,b)/max(a,b))."
+            },
+            "structural": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Structural element match (lists, code blocks, etc)."
+            }
+          }
+        },
+        "divergenceSummary": {
+          "type": "string",
+          "description": "Human-readable description of where witnesses diverged."
+        }
+      }
+    },
+    "hash": {
+      "type": "string",
+      "description": "SHA-256 hex digest of the receipt's canonical JSON (excluding this 'hash' field).",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "chain": {
+      "type": ["object", "null"],
+      "description": "Solana on-chain mint info, if minted. Null if vault-only.",
+      "properties": {
+        "cluster": {
+          "type": "string",
+          "enum": ["devnet", "testnet", "mainnet-beta"]
+        },
+        "signature": {
+          "type": "string",
+          "description": "Solana transaction signature."
+        },
+        "pda": {
+          "type": "string",
+          "description": "Program-derived account address."
+        },
+        "slot": {
+          "type": "integer",
+          "description": "Solana slot at which the receipt was sealed."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "witness": {
+      "type": "object",
+      "required": ["role", "response"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["hermes", "claude"],
+          "description": "Which witness this is."
+        },
+        "response": {
+          "type": "object",
+          "required": ["model", "output", "tokensIn", "tokensOut", "latencyMs"],
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "Specific model identifier."
+            },
+            "output": {
+              "type": "string",
+              "description": "Full text output from the witness."
+            },
+            "tokensIn": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Input tokens consumed."
+            },
+            "tokensOut": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Output tokens generated."
+            },
+            "latencyMs": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Inference latency in milliseconds."
+            }
+          }
+        }
+      }
+    }
+  }
+}

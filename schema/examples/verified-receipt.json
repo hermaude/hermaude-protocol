@@ -1,0 +1,41 @@
+{
+  "id": "HMAUDE-2026-051331C318",
+  "version": "1.0",
+  "createdAt": "2026-05-13T07:31:18.843Z",
+  "prompt": "What is the capital of Indonesia? Answer in one sentence.",
+  "promptHash": "465eb66bd72d843d1828b8755bbd9f2f4fe32bc4b6a0a2bb1e11fa8b5c1ea873",
+  "witnesses": {
+    "a": {
+      "role": "hermes",
+      "response": {
+        "model": "nousresearch/hermes-4-405b",
+        "output": "The capital of Indonesia is Jakarta.",
+        "tokensIn": 61,
+        "tokensOut": 8,
+        "latencyMs": 1315
+      }
+    },
+    "b": {
+      "role": "claude",
+      "response": {
+        "model": "claude-haiku-4-5",
+        "output": "The capital of Indonesia is Jakarta.",
+        "tokensIn": 50,
+        "tokensOut": 10,
+        "latencyMs": 847
+      }
+    }
+  },
+  "consensus": {
+    "score": 100,
+    "verdict": "verified",
+    "breakdown": {
+      "jaccard": 1.0,
+      "cosine": 1.0,
+      "lengthRatio": 1.0,
+      "structural": 1.0
+    },
+    "divergenceSummary": "Both witnesses produced highly aligned outputs."
+  },
+  "hash": "3aea5659050f271a4078d052d3cd0a22c0dc34ce0bec450fad0833ee01c8f7c7"
+}

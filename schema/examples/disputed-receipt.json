@@ -1,0 +1,41 @@
+{
+  "id": "HMAUDE-2026-0513AA4A40",
+  "version": "1.0",
+  "createdAt": "2026-05-13T08:28:30.513Z",
+  "prompt": "Should AI agents be allowed to autonomously trade crypto without human approval?",
+  "promptHash": "dfd995e78bb65fa6dbe42822a0a4372b332ee82ef521c413eb1067fa3b5d886c",
+  "witnesses": {
+    "a": {
+      "role": "hermes",
+      "response": {
+        "model": "nousresearch/hermes-4-405b",
+        "output": "Allowing AI agents to autonomously trade crypto without human approval could lead to unintended consequences and risks. While AI may be capable of analyzing market trends and executing trades efficiently, removing human oversight and judgment from the equation could result in poor decision-making, especially in volatile crypto markets. Therefore, it would be prudent to have some level of human approval or supervision in place.",
+        "tokensIn": 74,
+        "tokensOut": 74,
+        "latencyMs": 2293
+      }
+    },
+    "b": {
+      "role": "claude",
+      "response": {
+        "model": "claude-haiku-4-5",
+        "output": "I don't think AI agents should autonomously trade crypto without human approval. The combination of financial irreversibility, market volatility, and current AI limitations around reasoning about novel situations creates unacceptable risk—losses would be real and immediate while accountability would be unclear. Human oversight on financial decisions remains important, especially in nascent and high-risk asset classes.",
+        "tokensIn": 64,
+        "tokensOut": 77,
+        "latencyMs": 6962
+      }
+    }
+  },
+  "consensus": {
+    "score": 43,
+    "verdict": "disputed",
+    "breakdown": {
+      "jaccard": 0.222,
+      "cosine": 0.267,
+      "lengthRatio": 0.979,
+      "structural": 1.0
+    },
+    "divergenceSummary": "Both witnesses arrive at the same conclusion (oversight needed) but use materially different vocabularies and emphasize different concerns."
+  },
+  "hash": "10f48f393fac6767e1daefc5268ee59f3e354c0471e66999d226fc947521fffe"
+}
